@@ -49,3 +49,8 @@ So that was addition 1. For the UI, I decided on Tkinter, and will do just that 
 2. Then, we create and initialize the base window by assigning `main_window` to `Tk()`
 3. Then, we call `mainloop()` on the `main_window` so the program runs continuously and responds to user input. Without a loop, the screen wont't update.
 4. I wanted to change the window size, so I used `.geometry` on `main_window` to specifiy the dimensions in pixels.
+
+That's it. See ya in za next one.
+
+Love,
+Meeran
