@@ -14,3 +14,27 @@ That's it for this one!
 
 Love, 
 Meeran
+
+# Journal Log: 2
+Now, I'm gonna go ahead and start generating the QR code. For now, I'll use a string variable to store the website link, eventually making it an input bar/form so the user chooses their personal links. Website link website link.. what can I possibly use _wink wink_
+
+The jury has decided it shall be the Crossroads home page yayayaya. So,
+1. Made a string variable for the website link `website_link`.
+2. Used `qrcode.QRCode()` to create the QR code. By using the parameters `version`, `box_size`, and `border`, you can control:
+    (a) `version`: the size of the entire qr_code. You can use the intergers 1 to 40, where the values in other units (such as pixels) depends on your other parameters. Here's the interesting part for meh: the version number affects how long your link can be. For version `1`, your link can be up to a total of 26 alphanumerical characters (latin UPPERCASE letters, numbers, dots, and symbols), though for qr codes, this _does not include lowercase letters_. When your link contains even a single lowercase, it immediately uses `Byte Mode` where each character takes up 8 bits instead of 5.5. Hence, it'll take up more space(~45% more bits), and often times require you to push to the next grid size aka `version`. Cool af!
+    
+    (b) `box_size`: this one's simple: how many pixels is each "box". QR codes are made up of boxes/squares (modules), so this sets the size of it. This can affect the size of your entire qrcode, your border thickness (white margins), file size and most importantly: image quality. The higher the box_size, the sharper the image.
+
+    (c) Finally, `border`: it's simple this one: How many modules thick the border should be. But what's the border? It's the white outer margin surrounding the exterior of the QR code. It's a buffer so the camera can properly isolate the qr code and not be confused by neighbouring text or colors. Remember when I mentioned `box_size` affects the outer margin? This is because it changes all dimensions but *proportionally*. What I mean by that is, if you set `box_size` to 4, and `border` to 5, it'll mean that there'll be 5 modules, where each module/box is 4! Hence, the total white border, would be 4 squares * 5, resulting in 20 pixels. 
+3. Now that we creating the 'blank canvas' for our qrcode (the variable `qr`), we can now assign it its value, i.e link. Hence, we use `qr.add_data()` and set the argument to be `website_link`. 
+4. Then, we call qr.make(), so the QR image can now be _drawn_ with all the data we've given. By adding `fit = True`, the `version` is automatically increased *if the link exceeds the limit of 26 alphanumerical characters*. So the initial value to `version` we set in step 2 is the _minimum_, but not the maximum.
+5. We've generated the qr code! But now, we've got to make it an image. Which is when pillow comes in. By assigning `img` to `qr.make_image()`, it now holds a pillow object in memory, but isn't saved yet. We can use the arguments fill_color and back_color to change the colors of the qr_code! I set mine to green for fun.
+6. Now, we save it. Pillow comes to the rescue again: by using `img.save()`, we can now add a file name in strings as an argument to give it a predefined file name. 
+
+
+And that's a qr_code generator in barebones! Running the file, creates a `new qr_code.png` file in your directory, where each time you run the program it updates the same file with the new qrcode.
+
+Gah, this was so much fun to do. The craziest part was despite the content/logic behing this being a little long, the overall code is pretty short! Now, I'll add user inputs for the link.
+
+Love,
+Meeran
