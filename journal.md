@@ -38,3 +38,14 @@ Gah, this was so much fun to do. The craziest part was despite the content/logic
 
 Love,
 Meeran
+
+
+
+# Journal Log: 3
+Python. Is. So. Awesome. I wanted to add input so the user can input their own link, and all I had to do was replace `website_link `'s value with `Input("Please enter link")`.
+So that was addition 1. For the UI, I decided on Tkinter, and will do just that right now.
+
+1. First, we downloaded Tkinter and import `ttk` and itself in `qr_code.py`
+2. Then, we create and initialize the base window by assigning `main_window` to `Tk()`
+3. Then, we call `mainloop()` on the `main_window` so the program runs continuously and responds to user input. Without a loop, the screen wont't update.
+4. I wanted to change the window size, so I used `.geometry` on `main_window` to specifiy the dimensions in pixels.
