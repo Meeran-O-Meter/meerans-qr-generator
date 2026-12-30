@@ -1,10 +1,30 @@
 import qrcode
-from tkinter import *
+import tkinter
 from tkinter import ttk
+from PIL import Image, ImageTk
 
 # The pretty part
-main_window = Tk()
+main_window = tkinter.Tk()
 main_window.geometry("500x350")
+
+title = ttk.Label(
+    master = main_window,
+    padding = '0 25',
+    text = "Meeran's QR Code Generator", 
+    font = 'Helvetica 24 bold'
+    )
+title.pack()
+
+# User input area
+outer_frame = ttk.Frame(master = main_window)
+user_link = ttk.Entry(master = outer_frame)
+create_button = ttk.Button(master = outer_frame, text = "Create")
+user_link.pack(side = "left", padx = 5)
+create_button.pack(side = "left", pady = 5)
+outer_frame.pack()
+
+
+
 main_window.mainloop()
 
 

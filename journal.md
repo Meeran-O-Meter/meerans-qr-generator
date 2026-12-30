@@ -54,3 +54,17 @@ That's it. See ya in za next one.
 
 Love,
 Meeran
+
+# Journal Log: 4
+1. I added a title inside the window usign `Label()`. By using the parameters `font`, `text` and `padding`, I was able to style it a little. Then I assigned its `master` parameter to `main_window`, kinda like how parent elements work in HTML.
+2. We add `pack()` to the `title` variable to make it show up on screen.
+3. Then we added the input bar and sumbit button for the user's link. This is made up of an outer frame, an input bar inside along with the create button, setting the two latter's `master` to the first.
+4. To add hierachy between the three, we start `pack()`ing them from inside out. First, we add `.pack()` to the input bar, then the create button, then the outer frame. The two are now children of the outer frame, where the input bar comes on top and the convert button below. 
+5. By adding `side = left` in both the input and button's `.pack()`, it makes them be side by side horizontally rather than the initial top down. 
+6. Then, I go ahead and pass the parameter `padx` and `pady` to add some padding to the left of the input bar and top padding for the outer frame.
+7. tkinter doesn't have a `ttk.image()` widget to use, so we'll go ahead and import PIL (pillow is imported from it)
+
+That's it for today, I'm getting sleepy teheh.
+
+Love,
+Meeran
