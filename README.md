@@ -14,3 +14,7 @@ Python!
  
 ## Running it
 Clone this repo, and run `qr_code.py`!
+
+## Screenshots yay
+<img width="1050" height="543" alt="image" src="https://github.com/user-attachments/assets/3fad3265-f48a-4160-b33d-1a8e6cafbf7b" />
+
