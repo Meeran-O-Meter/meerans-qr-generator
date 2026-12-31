@@ -1,4 +1,4 @@
-A personal QRCode generator! Yes, I know there's millions on the internet, but I want to learn how to make one too :) 
+A personal QR Code generator! Yes, I know there's millions on the internet, but I want to learn how to make one too :) 
 
 ## What's it made with
 Python! 
