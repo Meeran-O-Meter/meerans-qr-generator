@@ -68,3 +68,21 @@ That's it for today, I'm getting sleepy teheh.
 
 Love,
 Meeran
+
+# Day 2, Journal Log: 5
+Ahh, what to do, I came down with the occasional depression yesterday, truly a tragedy. BUT I'M BACK, READY TO T--right, let's get back to business gogogogogo
+
+Right, so yesterday we imported PIL so we're able to use `pillow` from it in order to display the QR Code on screen.
+
+Forget that for now, _waves magic wand_
+
+
+1. I made a `create_qr(`) function for the logic we made in journal 2, so I can call it when the button is pressed. This is done by using the parameter `command = create_qr`, leaving out `()` as python would run it immediately otherwise. Hence, the qr code can now be generated when the button's pressed.
+2. Then, we made a get_link() function, where it returns the value of the user's input (`return user_link.get().strip()`). By getting the input bar's data using `.get()`, we go ahead and strip any empty spaces using `.strip()` at the end.
+3. Now, we call the new `get_link()` function inside `create_qr()`, assigning it to the variable `website_link`. Hence, user input is now gained!
+
+
+See ya in za next one.
+
+Love,
+Meeran
